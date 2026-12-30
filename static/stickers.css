@@ -1,0 +1,37 @@
+#stickers {
+  width: min(800px, 95vw); max-height: 90vh; padding: 0;
+  color: var(--text); background: var(--panel); border: 1px solid var(--border);
+  border-radius: var(--radius, 12px); overflow-wrap: anywhere;
+}
+#stickers::backdrop { background: #090e1ba8 }
+#stickers :is(header,footer), .stickerTools, .stickerOptions {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px;
+}
+#stickers :is(header,footer) { padding: 12px 20px; background: var(--card) }
+#stickers header { justify-content: space-between; font-size: 16px }
+#stickers fieldset { min-width: 0; border: none; margin: 0; padding: 18px 20px 0 }
+#stickers select {
+  font: inherit; padding: 6px; border-radius: 6px; background: var(--bg);
+  color: var(--text); border: 1px solid var(--border);
+}
+#stickers p, #stickers small { color: var(--muted); line-height: 1.6 }
+.stickerGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px }
+.stickerGrid section { min-width: 0 }
+#stickerList { overflow-y: auto; max-height: 38vh; margin: 8px 0 16px }
+#stickerList div { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 8px }
+#stickerList div:has([aria-pressed=true]) { background: var(--card); box-shadow: inset 3px 0 var(--accent) }
+#stickerList button {
+  flex: 1; min-width: 0; cursor: pointer; text-align: left; padding: 5px; font: inherit;
+  border: 0; color: inherit; background: transparent; overflow-wrap: anywhere;
+}
+#stickerList button:hover, #stickerList button[aria-pressed=true] { color: var(--accent) }
+#stickerList small { display: block }
+#stickerViewer { display: grid; place-items: center; border-radius: 10px; height: min(36vh, 320px) }
+#stickerViewer :is(video,img) { width: 100%; height: min(36vh, 320px); object-fit: contain }
+#stickerStatus { flex: 1 1 180px }
+#stickerReport:not(:empty) { padding: 10px 20px; max-height: 22vh; overflow: auto; line-height: 1.8 }
+#stickers .error { color: var(--danger) }
+@media (max-width: 620px) {
+  .stickerGrid { grid-template-columns: 1fr; gap: 4px }
+  #stickerList { max-height: 18vh }
+}

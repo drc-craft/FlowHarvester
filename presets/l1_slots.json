@@ -1,0 +1,162 @@
+[
+  {
+    "pose_id": "idle_calm",
+    "title": "安静待机",
+    "composition": "正面自然放松",
+    "motion": "轻缓呼吸，偶尔眨眼",
+    "slots": [],
+    "anchor": "center",
+    "minimal": true
+  },
+  {
+    "pose_id": "drag_lifted",
+    "title": "拖起",
+    "composition": "身体悬空，重心上移",
+    "motion": "轻微左右摇摆",
+    "slots": [],
+    "anchor": "center",
+    "minimal": true
+  },
+  {
+    "pose_id": "work_focus",
+    "title": "专注工作",
+    "composition": "俯身专注前方",
+    "motion": "目光小幅移动，点头",
+    "slots": [
+      "pose_work_laptop",
+      "work_typing"
+    ],
+    "anchor": "center",
+    "minimal": true
+  },
+  {
+    "pose_id": "sleep_cushion",
+    "title": "休眠",
+    "composition": "闭眼蜷卧",
+    "motion": "呼吸缓慢起伏",
+    "slots": [
+      "sleep"
+    ],
+    "anchor": "center",
+    "minimal": true
+  },
+  {
+    "pose_id": "think_r1",
+    "title": "思考",
+    "composition": "侧头若有所思",
+    "motion": "抬眼再收回视线",
+    "slots": [
+      "thinking"
+    ],
+    "anchor": "center",
+    "minimal": false
+  },
+  {
+    "pose_id": "happy_tail_hug",
+    "title": "触摸开心",
+    "composition": "微笑迎向观众",
+    "motion": "开心轻颤，眯眼",
+    "slots": [
+      "touch_happy"
+    ],
+    "anchor": "center",
+    "minimal": true
+  },
+  {
+    "pose_id": "busy_overload",
+    "title": "高负载",
+    "composition": "紧张绷直",
+    "motion": "快速眨眼，短促呼吸",
+    "slots": [
+      "dizzy_overload",
+      "state_overload"
+    ],
+    "anchor": "center",
+    "minimal": false
+  },
+  {
+    "pose_id": "edge_peek",
+    "title": "侧边探头",
+    "composition": "从左边缘探头",
+    "motion": "好奇伸出再缩回",
+    "slots": [],
+    "anchor": "left_edge",
+    "minimal": false
+  },
+  {
+    "pose_id": "music_chill",
+    "title": "音乐律动",
+    "composition": "闭眼陶醉",
+    "motion": "随节拍点头",
+    "slots": [
+      "music_groove"
+    ],
+    "anchor": "center",
+    "minimal": false
+  },
+  {
+    "pose_id": "tantrum_sit_thump",
+    "title": "连续戳击",
+    "composition": "坐下鼓气",
+    "motion": "气鼓鼓地轻跺",
+    "slots": [
+      "touch_angry"
+    ],
+    "anchor": "center",
+    "minimal": true
+  },
+  {
+    "pose_id": "idle_happy",
+    "title": "愉快待机",
+    "composition": "放松微笑",
+    "motion": "轻盈起伏",
+    "slots": [],
+    "anchor": "center",
+    "minimal": false
+  },
+  {
+    "pose_id": "bottom_edge_peek",
+    "title": "底边探头",
+    "composition": "从下缘仰望",
+    "motion": "上下轻探",
+    "slots": [
+      "peek_bottom"
+    ],
+    "anchor": "bottom_edge",
+    "minimal": false
+  },
+  {
+    "pose_id": "walk_move",
+    "title": "自主漫游",
+    "composition": "自然迈步或轻盈前行",
+    "motion": "轻快小碎步或柔和前移循环",
+    "slots": [
+      "walk_step"
+    ],
+    "anchor": "center",
+    "minimal": false
+  },
+  {
+    "pose_id": "window_sit",
+    "title": "窗口坐姿",
+    "composition": "坐在横沿上双腿自然垂落",
+    "motion": "轻晃双腿，偶尔眨眼张望",
+    "slots": [
+      "dock_sit"
+    ],
+    "anchor": "center",
+    "minimal": false
+  },
+  {
+    "pose_id": "snack_drink",
+    "title": "吃喝点心",
+    "composition": "手捧饮品或小点心放松坐站",
+    "motion": "小口啜饮或开心品尝，微微点头",
+    "slots": [
+      "drink_boba",
+      "pose_drink_boba"
+    ],
+    "anchor": "center",
+    "minimal": false
+  }
+]

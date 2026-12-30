@@ -1,0 +1,23 @@
+  <dialog id="soulPanel" aria-labelledby="soulTitle">
+    <header><strong id="soulTitle"></strong><button id="soulClose" class="btn btn-ghost">关闭</button></header>
+    <fieldset id="soulFields">
+      <p id="soulHint"></p>
+      <label>当前性格<select id="soulPreset"></select></label>
+      <div id="soulBasics" class="soulGrid"></div>
+      <details><summary>行为偏好与示例对话</summary><div class="soulGrid" id="soulTraits"></div></details>
+      <details><summary>触摸、问候与生活台词 · 每行一句</summary><div class="soulGrid" id="soulLines"></div></details>
+      <details><summary>AI 润色 · 先对比再采用</summary>
+        <p>已配置密钥时发送当前人设、示例及常用台词，未配置时复制提示词。</p>
+        <label>创作方向<input id="soulIdea" type="text" placeholder="例如，话少一点，喜欢用天气打比方"></label>
+        <button class="btn btn-secondary" id="soulGenerate">生成候选 / 复制提示词</button>
+        <textarea id="soulPaste" rows="3" placeholder="粘贴候选 JSON" aria-label="候选 JSON"></textarea>
+        <button class="btn btn-secondary" id="soulImport">预览 JSON 差异</button>
+        <pre id="soulDiff"></pre>
+        <button class="btn btn-primary hidden" id="soulAccept">采用差异到草稿</button>
+      </details>
+      <details><summary>高级 · 意图、反应、知识与微剧本</summary>
+        <p id="soulPoses"></p><textarea id="soulRules" rows="10" aria-label="行为 JSON"></textarea>
+      </details>
+    </fieldset>
+    <footer><span id="soulStatus" role="status"></span><button class="btn btn-primary" id="soulSave">校验并保存</button></footer>
+  </dialog>

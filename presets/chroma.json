@@ -1,0 +1,6 @@
+[
+  {"name":"标准纯色幕布","patch":{"auto_sample_bg":true,"sample_mode":"first_frame","despill_strength":0.70,"choke":0.06,"protect_interior_color":false,"smooth_strength":0.65}},
+  {"name":"曝光漂移","patch":{"auto_sample_bg":true,"sample_mode":"dynamic","smooth_strength":0.70}},
+  {"name":"保护同色配饰","patch":{"protect_interior_color":true,"interior_hole_min_area":1600,"choke":0.04}},
+  {"name":"细发丝与柔边","patch":{"choke":0.02,"despill_strength":0.55,"smooth_strength":0.75}}
+]

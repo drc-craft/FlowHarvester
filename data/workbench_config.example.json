@@ -1,0 +1,7 @@
+{
+  "watch_dir": "%USERPROFILE%/Downloads",
+  "workspace_dir": "./workspace",
+  "mochidesk_dir": "../MochiDesk",
+  "ffmpeg_path": "ffmpeg",
+  "watcher_enabled": true
+}

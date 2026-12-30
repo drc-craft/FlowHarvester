@@ -1,0 +1,42 @@
+<dialog id="stickers" aria-labelledby="stickerTitle">
+  <header><strong id="stickerTitle">导出表情包</strong>
+    <button class="btn btn-ghost" id="stickerClose" aria-label="关闭">✕</button>
+  </header>
+  <fieldset id="stickerFields">
+    <div class="stickerOptions">
+      <label>平台
+        <select id="stickerFormat">
+          <option value="gif">微信 · GIF</option>
+          <option value="webm">Telegram · VP9 WebM</option>
+          <option value="webp">高清分享 · WebP</option>
+        </select>
+      </label>
+      <label>尺寸 <select id="stickerSize"></select></label>
+      <label id="stickerBg">背景
+        <select id="stickerColor"><option value="clear">透明底</option><option value="white">白底防黑边</option></select>
+      </label>
+      <label><input type="checkbox" id="stickerTight" checked> 自动紧致裁剪并居中</label>
+    </div>
+    <p id="stickerHint"></p>
+    <div class="stickerGrid">
+      <section>
+        <div class="stickerTools">
+          <strong id="stickerCount"></strong>
+          <button id="stickerAll" class="btn btn-secondary btn-xs">全选</button>
+          <button id="stickerInvert" class="btn btn-ghost btn-xs">反选</button>
+        </div>
+        <div id="stickerList"></div>
+      </section>
+      <section>
+        <div class="bg-checker" id="stickerViewer"></div>
+        <p id="stickerMetrics" aria-live="polite"></p>
+      </section>
+    </div>
+  </fieldset>
+  <footer>
+    <span id="stickerStatus" role="status"></span>
+    <button class="btn btn-secondary" id="stickerSingle" disabled>下载预览</button>
+    <button class="btn btn-primary" id="stickerBatch" disabled>打包 ZIP</button>
+  </footer>
+  <div id="stickerReport"></div>
+</dialog>

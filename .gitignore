@@ -1,0 +1,15 @@
+﻿.venv/
+venv/
+__pycache__/
+*.pyc
+workspace/
+_local_assets/
+草稿/
+dist/
+data/workbench_config.json
+data/tasks_*.json
+data/.removed-*.json
+data/backups/
+context_snapshot.txt
+.DS_Store
+Thumbs.db

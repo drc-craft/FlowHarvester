@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FlowHarvester / MochiDesk life.json v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "active_preset", "presets", "intents", "reactions", "lorebook", "routines"],
+  "properties": {
+    "version": {"type": "integer", "const": 1},
+    "active_preset": {"$ref": "#/$defs/key"},
+    "presets": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/key"},
+      "additionalProperties": {"$ref": "#/$defs/personality"}
+    },
+    "intents": {
+      "type": "object", "minProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/key"},
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "required": ["description", "pose_ids"],
+        "properties": {
+          "description": {"$ref": "#/$defs/text"},
+          "pose_ids": {
+            "type": "array", "uniqueItems": true, "minItems": 1,
+            "items": {"$ref": "#/$defs/pose"}
+          }
+        }
+      }
+    },
+    "reactions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["idle", "warn", "angry", "comfort"],
+      "properties": {
+        "idle": {"$ref": "#/$defs/action"},
+        "warn": {"$ref": "#/$defs/action"},
+        "angry": {"$ref": "#/$defs/action"},
+        "comfort": {"$ref": "#/$defs/action"}
+      }
+    },
+    "lorebook": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["when", "note"],
+        "properties": {
+          "when": {"$ref": "#/$defs/when"},
+          "note": {"$ref": "#/$defs/text"},
+          "suggest": {"$ref": "#/$defs/action"}
+        }
+      }
+    },
+    "codex": {
+      "type": "array", "maxItems": 40,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["title", "triggers", "content"],
+        "properties": {
+          "title": {"type": "string", "minLength": 1, "maxLength": 60, "pattern": "\\S"},
+          "triggers": {
+            "type": "array", "minItems": 1, "maxItems": 12,
+            "items": {"type": "string", "minLength": 1, "maxLength": 32, "pattern": "\\S"}
+          },
+          "content": {"type": "string", "minLength": 1, "maxLength": 400, "pattern": "\\S"},
+          "enabled": {"type": "boolean", "default": true},
+          "suggest": {"$ref": "#/$defs/action"}
+        }
+      }
+    },
+    "routines": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["name", "when", "cooldown_minutes", "steps"],
+        "properties": {
+          "name": {"$ref": "#/$defs/text"},
+          "when": {"$ref": "#/$defs/when"},
+          "cooldown_minutes": {"type": "integer", "minimum": 5, "maximum": 1440},
+          "steps": {
+            "type": "array", "minItems": 2, "maxItems": 8,
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["action", "duration_seconds"],
+              "properties": {
+                "action": {"$ref": "#/$defs/action"},
+                "duration_seconds": {"type": "integer", "minimum": 1, "maximum": 120},
+                "line": {"type": "string", "pattern": "\\S", "maxLength": 60}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "key": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,63}$"},
+    "pose": {"type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[^\\s/\\\\]+$"},
+    "text": {"type": "string", "pattern": "\\S", "maxLength": 500},
+    "action": {
+      "type": "object", "additionalProperties": false,
+      "required": ["intent"],
+      "properties": {
+        "intent": {"$ref": "#/$defs/key"},
+        "pose_id": {"$ref": "#/$defs/pose"}
+      }
+    },
+    "when": {
+      "type": "object", "minProperties": 1, "additionalProperties": false,
+      "properties": {
+        "foreground": {"enum": ["ide", "browser", "media", "game", "other"]},
+        "period": {"enum": ["morning", "afternoon", "evening", "night"]},
+        "mood": {"enum": ["calm", "warned", "angry"]}
+      }
+    },
+    "personality": {
+      "type": "object", "additionalProperties": false,
+      "required": [
+        "name", "idle_wait_seconds", "poke_window_seconds", "warn_hits", "angry_hits",
+        "grudge_minutes", "head_pat_comfort", "roam_cooldown_minutes", "ide_do_not_disturb",
+        "ai_proactive", "ai_interval_minutes", "mute_audio", "stay_quiet"
+      ],
+      "properties": {
+        "name": {"$ref": "#/$defs/text"},
+        "greeting_enabled": {"type": "boolean", "default": true},
+        "break_reminders": {"type": "boolean", "default": true},
+        "daily_rhythm": {"type": "boolean", "default": true},
+        "presence_enabled": {"type": "boolean", "default": true},
+        "allow_roam": {"type": "boolean", "default": true},
+        "late_night_sleep": {"type": "boolean", "default": false},
+        "persona_prompt": {"type": "string", "maxLength": 2000, "default": ""},
+        "example_dialogues": {
+          "type": "array", "maxItems": 10, "default": [],
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["user", "assistant"],
+            "properties": {
+              "user": {"type": "string", "pattern": "\\S", "maxLength": 120},
+              "assistant": {"type": "string", "pattern": "\\S", "maxLength": 120}
+            }
+          }
+        },
+        "touch_lines": {
+          "type": "object", "default": {},
+          "propertyNames": {"enum": ["poke", "warn", "angry", "grudge", "comfort", "head", "belly", "tail", "special"]},
+          "additionalProperties": {"type": "string", "maxLength": 60}
+        },
+        "idle_wait_seconds": {"type": "integer", "minimum": 1, "maximum": 3600},
+        "poke_window_seconds": {"type": "integer", "minimum": 1, "maximum": 60},
+        "warn_hits": {"type": "integer", "minimum": 1, "maximum": 49},
+        "angry_hits": {"type": "integer", "minimum": 2, "maximum": 50},
+        "grudge_minutes": {"type": "integer", "minimum": 0, "maximum": 1440},
+        "head_pat_comfort": {"type": "boolean"},
+        "roam_cooldown_minutes": {"type": "integer", "minimum": 1, "maximum": 1440},
+        "ide_do_not_disturb": {"type": "boolean"},
+        "ai_proactive": {"type": "boolean"},
+        "ai_interval_minutes": {"type": "integer", "minimum": 5, "maximum": 1440},
+        "mute_audio": {"type": "boolean"},
+        "stay_quiet": {"type": "boolean"}
+      }
+    }
+  }
+}

@@ -1,0 +1,30 @@
+#soulPanel {
+  width: min(740px, 94vw);
+  max-height: 88vh;
+  padding: 0;
+  color: var(--text);
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius, 12px);
+}
+#soulPanel::backdrop {background: #090e1ba8}
+#soulPanel :is(header, footer) {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; position: sticky; z-index: 1; padding: 12px 20px; background: var(--card);
+}
+#soulPanel header {top: 0; font-size: 16px}
+#soulPanel footer {bottom: 0}
+#soulPanel fieldset {border: none; padding: 0 20px 16px; min-width: 0}
+#soulPanel p {color: var(--muted); overflow-wrap: anywhere}
+#soulPanel details {border-top: 1px solid var(--border); margin-top: 14px}
+#soulPanel summary {cursor: pointer; padding: 14px 0 4px; font-weight: 600}
+#soulPanel label {display: block; min-width: 0}
+#soulPanel :is(select,textarea,input:not([type=checkbox])) {
+  display: block; width: 100%; margin: 6px 0; padding: 8px; font: inherit;
+  background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px;
+}
+#soulPanel textarea {resize: vertical}
+.soulGrid {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 10px 16px; margin-top: 12px}
+#soulDiff {white-space: pre-wrap; overflow-wrap: anywhere; max-height: 35vh; overflow: auto}
+#soulStatus {color: var(--accent); overflow-wrap: anywhere}
+#soulStatus.error {color: var(--danger)}
