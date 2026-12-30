@@ -7,6 +7,8 @@
 - 桌宠运行端仓库：**`MochiDesk`**（https://github.com/drc-craft/MochiDesk）
 - **新手从 0 到 1 完整操作手册**：[USAGE.md](USAGE.md)（环境安装、5 步做出 `.mochipack`、动态表情包导出与常见避坑）
 
+![FlowHarvester 抠像精修舞台](docs/preview.png)
+
 ## 快速启动
 
 Windows 环境请安装 Python 3.10+（推荐 3.12）与 FFmpeg（确保 `ffmpeg.exe` 在 `PATH` 中，或在界面「设置」里指定路径）。首次启动需联网安装依赖，`start.bat` 默认优先使用国内清华镜像源加速（失败自动回退官方源），可执行 `start.bat --check` 自检。
