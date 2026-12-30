@@ -5,6 +5,7 @@
 面向 **MochiDesk** 生态打造的本地可视化 2D 角色生产工作台（FastAPI + 零构建原生 HTML/CSS/JS + OpenCV/FFmpeg）。支持从任意纯色幕布视频（Google Flow / 即梦 / 可灵 / 海螺 / Wan / ComfyUI 或本地视频）一键完成**数学色度抠像、透明 VP9 `.webm` 转码、256×256 碰撞掩码生成、可视化摆位与热区标注、角色灵魂与台词编辑、`.mochipack` 打包分享与导入返修，以及微信 GIF / Telegram 贴纸 / 高清透明 WebP 动态表情包导出**。
 
 - 桌宠运行端仓库：**`MochiDesk`**（https://github.com/drc-craft/MochiDesk）
+- **新手从 0 到 1 完整操作手册**：[USAGE.md](USAGE.md)（环境安装、5 步做出 `.mochipack`、动态表情包导出与常见避坑）
 
 ## 快速启动
 
